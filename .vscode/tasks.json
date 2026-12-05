@@ -1,0 +1,83 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "dev",
+			"icon": { "id": "rocket", "color": "terminal.ansiGreen" },
+			"detail": "Start the Vite dev server on port 3000",
+			"type": "shell",
+			"command": "pnpm run dev",
+			"isBackground": true,
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"presentation": {
+				"panel": "dedicated",
+				"clear": true
+			},
+			"problemMatcher": {
+				"owner": "vite",
+				"pattern": {
+					"regexp": "^__never_match__$"
+				},
+				"background": {
+					"activeBegins": true,
+					"beginsPattern": "VITE v\\d",
+					"endsPattern": "Local:"
+				}
+			}
+		},
+		{
+			"label": "build",
+			"icon": { "id": "package", "color": "terminal.ansiBlue" },
+			"detail": "Build the app for production",
+			"type": "shell",
+			"command": "pnpm run build",
+			"group": "build",
+			"presentation": {
+				"panel": "shared",
+				"clear": true
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "build & preview",
+			"icon": { "id": "eye", "color": "terminal.ansiMagenta" },
+			"detail": "Build the app, then serve the production build",
+			"type": "shell",
+			"command": "pnpm run preview",
+			"dependsOn": ["build"],
+			"isBackground": true,
+			"group": "build",
+			"presentation": {
+				"panel": "dedicated",
+				"clear": true
+			},
+			"problemMatcher": {
+				"owner": "vite",
+				"pattern": {
+					"regexp": "^__never_match__$"
+				},
+				"background": {
+					"activeBegins": true,
+					"beginsPattern": "preview",
+					"endsPattern": "Local:"
+				}
+			}
+		},
+		{
+			"label": "analyze",
+			"icon": { "id": "graph", "color": "terminal.ansiYellow" },
+			"detail": "Build the app and open the bundle size report (Sonda)",
+			"type": "shell",
+			"command": "pnpm run analyze",
+			"group": "build",
+			"presentation": {
+				"panel": "shared",
+				"clear": true
+			},
+			"problemMatcher": []
+		}
+	]
+}

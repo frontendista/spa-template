@@ -1,0 +1,80 @@
+packages:
+  - .
+
+# --- Supply-chain hardening -------------------------------------------------
+# Reference: https://pnpm.io/supply-chain-security
+
+# Do not resolve package versions that are less than 7 days old (in minutes).
+# pnpm also re-checks the existing lockfile entries against this rule.
+minimumReleaseAge: 10080
+# Fail the install when no version satisfies the age rule (no fallback to a
+# newer version).
+minimumReleaseAgeStrict: true
+# Fail when the registry metadata has no publish time, because the age is
+# then unknown.
+minimumReleaseAgeIgnoreMissingTime: false
+# Packages that are explicitly approved even though their versions are newer
+# than the minimum release age. An entry without a version excludes all
+# versions of the package, also future ones, so keep this list short. Remove
+# each entry with a version when that version is older than the minimum
+# release age.
+minimumReleaseAgeExclude:
+  # tsrs (Rust port of the TypeScript 7 compiler). Approved by the project
+  # owner on 2026-12-05 to use the latest version. Published on 2026-12-03.
+  # The @tsrs/* platform binaries are from the same release run, with
+  # provenance from github.com/oxc-project/tsrs.
+  - "tsrs@7.1.0-beta.tsrs9"
+  - "@tsrs/darwin-arm64@7.1.0-beta.tsrs9"
+  - "@tsrs/darwin-x64@7.1.0-beta.tsrs9"
+  - "@tsrs/linux-arm64-gnu@7.1.0-beta.tsrs9"
+  - "@tsrs/linux-arm64-musl@7.1.0-beta.tsrs9"
+  - "@tsrs/linux-x64-gnu@7.1.0-beta.tsrs9"
+  - "@tsrs/linux-x64-musl@7.1.0-beta.tsrs9"
+  - "@tsrs/win32-arm64@7.1.0-beta.tsrs9"
+  - "@tsrs/win32-x64@7.1.0-beta.tsrs9"
+  # Shared lint, format, and TypeScript presets of the project owner.
+  # Approved by the project owner on 2026-12-11 for all versions, so that
+  # changes to the presets are available immediately.
+  - "@frontendista/config"
+
+# Fail when a package version has a lower trust level (for example, no
+# provenance or trusted publisher) than its earlier versions.
+trustPolicy: no-downgrade
+# Reviewed exceptions. Keep them exact (name@version), and record the reason
+# for each entry.
+trustPolicyExclude:
+  # Transitive dependency: some framework-independent TanStack packages are
+  # written in Solid, also when the app uses React (for example,
+  # @tanstack/query-devtools and @tanstack/charts).
+  # Solid 2.x uses trusted publishing (GitHub Actions + provenance) since
+  # 2.0.0-rc.3. The 1.x maintenance line (`v1-latest`) is still published
+  # manually by the same maintainer account (ryansolid) as all earlier 1.x.
+  - "solid-js@1.9.20"
+  # pnpm reports "possible package takeover" for every tsrs version. Reviewed
+  # on 2026-12-05: the npm name first belonged to `qidanta` (empty 0.0.0
+  # versions, 2024). Then `boshen` published a trusted-publishing bootstrap,
+  # and at 0.16.0 publishing moved from github.com/maschwenk/tsrs to
+  # github.com/oxc-project/tsrs (new trusted-publisher config). All versions
+  # since then have provenance from oxc-project/tsrs. Approved by the project
+  # owner for this exact version only.
+  - "tsrs@7.1.0-beta.tsrs9"
+
+# Transitive dependencies must come from the registry, not from git or
+# tarball URLs. Direct dependencies (for example, `@frontendista/config` from
+# GitHub) are not affected.
+blockExoticSubdeps: true
+
+# Run install scripts only for packages that are explicitly approved here.
+allowBuilds:
+  lightningcss: true
+# Fail the install when a dependency has a build script that is not reviewed.
+strictDepBuilds: true
+dangerouslyAllowAllBuilds: false
+
+# Verify package contents in the store before they are linked.
+verifyStoreIntegrity: true
+strictStorePkgContentCheck: true
+
+# Save exact versions (no ^ or ~) when you run `pnpm add`.
+saveExact: true
+savePrefix: ""

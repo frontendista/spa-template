@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+	min-height: 100%;
+}
+
+html {
+	/*
+	 * The background color of the page. Keep it the same as `themeColor` in
+	 * `src/config/site.ts` (the theme color and the colors of the web app
+	 * manifest), so the title bar of the installed app looks like a part of the
+	 * page. `e2e/template/web-app.spec.ts` checks it.
+	 */
+	background-color: #ffffff;
+}
+
+body {
+	margin: 0;
+	/*
+	 * The viewport uses `viewport-fit=cover` (see `src/routes/__root.tsx`), so the
+	 * page goes below the notch, the rounded corners, and the home indicator of a
+	 * phone. This padding keeps the content in the safe area. The value is 0 on
+	 * screens without these parts. A layout with a full-width header or
+	 * background can move this padding to its content containers.
+	 */
+	padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+		env(safe-area-inset-left);
+}
+
+/*
+ * The full height of the viewport (`dvh`) without the safe-area padding of
+ * `body`. Use it for full-height content in `body`. With `min-h-dvh`, the page
+ * is higher than the screen on phones with a notch, so it scrolls.
+ */
+@utility min-h-dvh-safe {
+	min-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}

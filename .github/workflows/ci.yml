@@ -1,0 +1,114 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A new push to a pull request cancels the earlier run. Runs on main are not
+# cancelled, so each commit on main gets a result.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  # Only runs on main save caches. Caches from main are available to all
+  # branches, and pull requests do not fill the cache storage.
+  SAVE_CACHE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+
+jobs:
+  # The fast checks run in one job, so the dependencies are installed one time.
+  # Each check runs also when an earlier check fails, so one run shows all
+  # problems.
+  checks:
+    name: Checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - id: setup
+        uses: ./.github/actions/setup
+        with:
+          save-cache: ${{ env.SAVE_CACHE }}
+
+      - name: Format
+        if: ${{ !cancelled() && steps.setup.conclusion == 'success' }}
+        run: pnpm format:check
+
+      - name: Lint
+        if: ${{ !cancelled() && steps.setup.conclusion == 'success' }}
+        run: pnpm lint --format=github
+
+      - name: Type-check
+        if: ${{ !cancelled() && steps.setup.conclusion == 'success' }}
+        run: pnpm typecheck
+
+      - name: Unused code
+        if: ${{ !cancelled() && steps.setup.conclusion == 'success' }}
+        run: pnpm knip --reporter github-actions
+
+      - name: Integration tests
+        if: ${{ !cancelled() && steps.setup.conclusion == 'success' }}
+        run: pnpm test
+
+      - name: Generated files are up to date
+        if: ${{ !cancelled() && steps.setup.conclusion == 'success' }}
+        run: |
+          pnpm generate-routes
+          pnpm i18n:extract
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            git diff
+            echo "::error::Generated files are out of date. Run 'pnpm generate-routes' and 'pnpm i18n:extract', then commit the changes."
+            exit 1
+          fi
+
+  # Runs at the same time as the checks. It is the slowest job: it builds the
+  # app and tests it on a desktop and on a phone (playwright.config.ts).
+  e2e:
+    name: E2E tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - id: setup
+        uses: ./.github/actions/setup
+
+      # Only the headless shell: the tests do not use headed Chromium. The
+      # browser is not cached: the download takes about as long as a cache
+      # restore (Playwright recommends this).
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+
+      - name: E2E tests
+        run: pnpm test:e2e
+
+      - name: Upload Playwright report
+        if: ${{ failure() && steps.setup.conclusion == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+      # `pnpm build` must not change src/routeTree.gen.ts. If it does, the copy
+      # of the TanStack Start block in tsr.config.json is out of date.
+      - name: Build did not change files
+        if: ${{ !cancelled() && steps.setup.conclusion == 'success' }}
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            git diff
+            echo "::error::The build changed files. Copy the 'declare module' block at the end of src/routeTree.gen.ts into routeTreeFileFooter in tsr.config.json."
+            exit 1
+          fi

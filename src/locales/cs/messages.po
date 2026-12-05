@@ -1,0 +1,56 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-07 19:01+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: cs\n"
+
+#. One sentence about the app: search results, link previews, and app stores.
+#. js-lingui-explicit-id
+msgid "site.description"
+msgstr "Jednostránková aplikace s Reactem a TanStackem."
+
+msgid "About"
+msgstr "O nás"
+
+msgid "An unexpected error occurred. Try again."
+msgstr "Došlo k neočekávané chybě. Zkuste to znovu."
+
+msgid "Go to the home page"
+msgstr "Přejít na úvodní stránku"
+
+msgid "Language"
+msgstr "Jazyk"
+
+msgid "Learn what this app is and who makes it."
+msgstr "Zjistěte, co je tato aplikace a kdo ji vytváří."
+
+msgid "Loading…"
+msgstr "Načítání…"
+
+msgid "Page not found"
+msgstr "Stránka nenalezena"
+
+msgid "Skip to main content"
+msgstr "Přejít na hlavní obsah"
+
+msgid "Something went wrong"
+msgstr "Něco se pokazilo"
+
+#. Name of the app: page titles, link previews, and the installed app.
+#. js-lingui-explicit-id
+msgid "site.name"
+msgstr "Šablona SPA"
+
+#. Name under the app icon on the home screen. 12 characters or less.
+#. js-lingui-explicit-id
+msgid "site.shortName"
+msgstr "Šablona SPA"
+
+msgid "The page that you requested does not exist."
+msgstr "Požadovaná stránka neexistuje."
+
+msgid "Try again"
+msgstr "Zkusit znovu"

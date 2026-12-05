@@ -1,0 +1,128 @@
+import { type Page, expect, test } from "@playwright/test";
+
+interface Icon {
+	src: string;
+	sizes: string;
+	purpose?: string;
+}
+
+function isIcon(value: unknown): value is Icon {
+	return (
+		typeof value === "object" &&
+		value !== null &&
+		"src" in value &&
+		typeof value.src === "string" &&
+		"sizes" in value &&
+		typeof value.sizes === "string" &&
+		(!("purpose" in value) || typeof value.purpose === "string")
+	);
+}
+
+/** Opens the home page and loads the manifest that the page links to. */
+async function getManifest(page: Page) {
+	await page.goto("/");
+	const href = await page.locator('link[rel="manifest"]').getAttribute("href");
+	expect(href).toBeTruthy();
+
+	const response = await page.request.get(href ?? "");
+	expect(response.ok()).toBe(true);
+	const manifest: unknown = await response.json();
+	return manifest;
+}
+
+/** The `icons` list of the manifest. Fails when an icon has no `src` or `sizes`. */
+function getIcons(manifest: unknown) {
+	const icons =
+		typeof manifest === "object" && manifest !== null && "icons" in manifest
+			? manifest.icons
+			: undefined;
+	if (!Array.isArray(icons) || !icons.every(isIcon)) {
+		throw new Error("The manifest has no valid `icons` list.");
+	}
+	return icons;
+}
+
+/** Width and height of a PNG image, from its IHDR chunk. */
+function pngSize(png: Uint8Array) {
+	const view = new DataView(png.buffer, png.byteOffset, png.byteLength);
+	return `${view.getUint32(16)}x${view.getUint32(20)}`;
+}
+
+// The fields that Chrome, Edge, and Android need to show the install prompt.
+// Headless Chromium does not run the install check itself, so the test checks
+// the fields.
+test("user can install the app", async ({ page }) => {
+	const manifest = await getManifest(page);
+
+	expect(manifest).toMatchObject({
+		// A fixed app id: the installed app stays the same app when `start_url`
+		// changes.
+		id: "/",
+		start_url: "/",
+		scope: "/",
+		display: "standalone",
+	});
+	expect(manifest).toHaveProperty("name");
+	expect(manifest).toHaveProperty("short_name");
+
+	const icons = getIcons(manifest).map(({ sizes, purpose }) => `${sizes} ${purpose ?? "any"}`);
+	expect(icons).toEqual(expect.arrayContaining(["192x192 any", "512x512 any", "512x512 maskable"]));
+});
+
+test("page head agrees with the manifest", async ({ page }) => {
+	const manifest = await getManifest(page);
+
+	const themeColor = await page.locator('meta[name="theme-color"]').getAttribute("content");
+	const iosTitle = await page
+		.locator('meta[name="apple-mobile-web-app-title"]')
+		.getAttribute("content");
+	expect(manifest).toMatchObject({ theme_color: themeColor, short_name: iosTitle });
+	// Home screens cut longer names.
+	expect(iosTitle?.length).toBeLessThanOrEqual(12);
+});
+
+// The browser paints the title bar of the installed app (and the toolbar of
+// mobile browsers) with the theme color. When it is the page background, the
+// title bar looks like a part of the page.
+test("title bar of the installed app has the color of the page", async ({ page }) => {
+	const manifest = await getManifest(page);
+	const themeColor = await page.locator('meta[name="theme-color"]').getAttribute("content");
+	expect(manifest).toMatchObject({ theme_color: themeColor, background_color: themeColor });
+
+	const [pageBackground, themeRgb] = await page.evaluate((color) => {
+		// The browser converts the color to `rgb(...)`, as for the page background.
+		const probe = document.createElement("div");
+		probe.style.color = color;
+		document.body.append(probe);
+		const rgb = getComputedStyle(probe).color;
+		probe.remove();
+		return [getComputedStyle(document.documentElement).backgroundColor, rgb];
+	}, themeColor ?? "");
+	expect(pageBackground).toBe(themeRgb);
+});
+
+test("app icons have the sizes that the page and the manifest declare", async ({ page }) => {
+	const icons = [
+		...getIcons(await getManifest(page)),
+		{ src: "/apple-touch-icon.png", sizes: "180x180" },
+	];
+
+	for (const { src, sizes } of icons) {
+		const response = await page.request.get(src);
+		expect(response.ok(), src).toBe(true);
+		expect(response.headers()["content-type"], src).toBe("image/png");
+		expect(pngSize(await response.body()), src).toBe(sizes);
+	}
+});
+
+test("user sees pages without horizontal scrolling", async ({ page }) => {
+	for (const url of ["/", "/about", "/this-page-does-not-exist"]) {
+		await page.goto(url);
+		await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+		const overflow = await page.evaluate(
+			() => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+		);
+		expect(overflow, url).toBe(0);
+	}
+});

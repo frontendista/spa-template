@@ -1,0 +1,56 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-07 19:01+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: he\n"
+
+#. One sentence about the app: search results, link previews, and app stores.
+#. js-lingui-explicit-id
+msgid "site.description"
+msgstr "אפליקציית עמוד יחיד עם React ו-TanStack."
+
+msgid "About"
+msgstr "אודות"
+
+msgid "An unexpected error occurred. Try again."
+msgstr "אירעה שגיאה בלתי צפויה. נסו שוב."
+
+msgid "Go to the home page"
+msgstr "מעבר לדף הבית"
+
+msgid "Language"
+msgstr "שפה"
+
+msgid "Learn what this app is and who makes it."
+msgstr "למדו מהי האפליקציה הזו ומי מפתח אותה."
+
+msgid "Loading…"
+msgstr "טוען…"
+
+msgid "Page not found"
+msgstr "הדף לא נמצא"
+
+msgid "Skip to main content"
+msgstr "דילוג לתוכן הראשי"
+
+msgid "Something went wrong"
+msgstr "משהו השתבש"
+
+#. Name of the app: page titles, link previews, and the installed app.
+#. js-lingui-explicit-id
+msgid "site.name"
+msgstr "תבנית SPA"
+
+#. Name under the app icon on the home screen. 12 characters or less.
+#. js-lingui-explicit-id
+msgid "site.shortName"
+msgstr "תבנית SPA"
+
+msgid "The page that you requested does not exist."
+msgstr "הדף שביקשת אינו קיים."
+
+msgid "Try again"
+msgstr "נסו שוב"

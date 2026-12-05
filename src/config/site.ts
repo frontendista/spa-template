@@ -1,0 +1,47 @@
+import { msg } from "@lingui/core/macro";
+
+/**
+ * Site identity for the HTML head, Open Graph tags, and the web app manifest.
+ * Change these values in each new project. Keep `scripts/og-image.html` in
+ * sync with them.
+ *
+ * `name`, `shortName`, and `description` are messages: translate them in the
+ * catalogs (`src/locales/`), and show them with `i18n._(site.name)`. The build
+ * writes them to the web app manifest (`src/routes/manifest[.]webmanifest.ts`),
+ * so do not change their ids.
+ */
+export const site = {
+	name: msg({
+		id: "site.name",
+		message: "SPA Template",
+		comment: "Name of the app: page titles, link previews, and the installed app.",
+	}),
+	/**
+	 * Name under the icon on the home screen. Use 12 characters or less (also
+	 * in the translations), so that the operating system does not cut it.
+	 */
+	shortName: msg({
+		id: "site.shortName",
+		message: "SPA Template",
+		comment: "Name under the app icon on the home screen. 12 characters or less.",
+	}),
+	description: msg({
+		id: "site.description",
+		message: "A single-page app built with React and TanStack.",
+		comment: "One sentence about the app: search results, link previews, and app stores.",
+	}),
+	/**
+	 * Origin of the site in the current environment, without a trailing slash.
+	 * The production origin is the production domain of the Vercel project. The
+	 * origins of all environments are in `getSiteUrls` in `vite.config.ts`.
+	 */
+	url: import.meta.env.VITE_SITE_URL,
+	/**
+	 * Color of the browser UI: the title bar of the installed app, and the
+	 * toolbar of mobile browsers. Use the background color of the page
+	 * (`src/styles.css`), so the title bar looks like a part of the page. The web
+	 * app manifest uses it for `theme_color` and `background_color`
+	 * (`src/routes/manifest[.]webmanifest.ts`).
+	 */
+	themeColor: "#ffffff",
+};
