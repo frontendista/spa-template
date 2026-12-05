@@ -1,0 +1,13 @@
+{
+	"extends": "@frontendista/config/tsconfig/react.json",
+	"include": ["**/*.ts", "**/*.tsx"],
+	"compilerOptions": {
+		/* Vite client types (`import.meta.env`, asset imports) */
+		"types": ["vite/client"],
+
+		/* Import alias */
+		"paths": {
+			"$/*": ["./src/*"]
+		}
+	}
+}

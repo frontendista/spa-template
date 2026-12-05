@@ -1,0 +1,28 @@
+{
+	"$schema": "./node_modules/knip/schema-jsonc.json",
+	// Knip finds the entry files of Vite, Vitest, Playwright, oxlint, and oxfmt
+	// with its plugins. Add entries here only for files that no plugin finds.
+	"entry": [
+		// Test helper for integration tests. It has no users until the first
+		// `*.int.test.tsx` file exists.
+		"src/test/render.tsx",
+	],
+	// Template baseline: libraries that the template installs for later use.
+	// When a project starts to use one of them, Knip shows a configuration hint
+	// and fails (see `treatConfigHintsAsErrors`). Then remove it from this list.
+	"ignoreDependencies": [
+		"@dnd-kit/helpers",
+		"@dnd-kit/react",
+		"@tanstack/highlight",
+		"@tanstack/react-charts",
+		"@tanstack/react-form",
+		"@tanstack/react-hotkeys",
+		"@tanstack/react-pacer",
+		"@tanstack/react-table",
+		"@tanstack/react-virtual",
+		"valibot",
+	],
+	// Fail when an ignore entry or entry pattern is no longer necessary, so this
+	// file does not keep stale exceptions.
+	"treatConfigHintsAsErrors": true,
+}

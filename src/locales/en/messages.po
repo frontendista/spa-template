@@ -1,0 +1,56 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-06 23:31+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#. One sentence about the app: search results, link previews, and app stores.
+#. js-lingui-explicit-id
+msgid "site.description"
+msgstr "A single-page app built with React and TanStack."
+
+msgid "About"
+msgstr "About"
+
+msgid "An unexpected error occurred. Try again."
+msgstr "An unexpected error occurred. Try again."
+
+msgid "Go to the home page"
+msgstr "Go to the home page"
+
+msgid "Language"
+msgstr "Language"
+
+msgid "Learn what this app is and who makes it."
+msgstr "Learn what this app is and who makes it."
+
+msgid "Loading…"
+msgstr "Loading…"
+
+msgid "Page not found"
+msgstr "Page not found"
+
+msgid "Skip to main content"
+msgstr "Skip to main content"
+
+msgid "Something went wrong"
+msgstr "Something went wrong"
+
+#. Name of the app: page titles, link previews, and the installed app.
+#. js-lingui-explicit-id
+msgid "site.name"
+msgstr "SPA Template"
+
+#. Name under the app icon on the home screen. 12 characters or less.
+#. js-lingui-explicit-id
+msgid "site.shortName"
+msgstr "SPA Template"
+
+msgid "The page that you requested does not exist."
+msgstr "The page that you requested does not exist."
+
+msgid "Try again"
+msgstr "Try again"

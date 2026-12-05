@@ -1,0 +1,53 @@
+name: Set up
+description: Install Node.js and pnpm (versions in mise.toml) and the dependencies.
+
+inputs:
+  save-cache:
+    description: >-
+      "true" to save the caches when they miss. Set it in one job only, so two
+      jobs do not try to save the same cache at the same time.
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    # Node.js and pnpm from mise.toml, the same versions as on developer
+    # machines. The action caches the installed tools.
+    - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+      with:
+        # The release age of the mise binary that the action downloads (the
+        # default of the action is 24h). This is not a copy of the setting in
+        # mise.toml: the action selects mise before mise reads mise.toml, and
+        # mise.toml applies only to the tools. Keep the same 7 days as
+        # mise.toml and `minimumReleaseAge` in pnpm-workspace.yaml.
+        minimum_release_age: 7d
+        cache_save: ${{ inputs.save-cache }}
+
+    - id: pnpm-store
+      shell: bash
+      run: echo "path=$(pnpm store path)" >> "$GITHUB_OUTPUT"
+
+    # The pnpm store, not node_modules: pnpm links node_modules from the store
+    # in a few seconds. On a lockfile change, the newest older store is
+    # restored, and pnpm downloads only the new packages.
+    - id: restore
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.pnpm-store.outputs.path }}
+        key: pnpm-store-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}
+        restore-keys: pnpm-store-${{ runner.os }}-${{ runner.arch }}-
+
+    # The supply-chain policy in pnpm-workspace.yaml also applies here.
+    - shell: bash
+      run: pnpm install --frozen-lockfile --prefer-offline
+
+    # Remove the packages of earlier lockfiles, so the cache does not grow.
+    - if: inputs.save-cache == 'true' && steps.restore.outputs.cache-hit != 'true'
+      shell: bash
+      run: pnpm store prune
+
+    - if: inputs.save-cache == 'true' && steps.restore.outputs.cache-hit != 'true'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.pnpm-store.outputs.path }}
+        key: ${{ steps.restore.outputs.cache-primary-key }}

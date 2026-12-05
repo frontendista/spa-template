@@ -1,0 +1,31 @@
+/*
+ * Global styles: the reset of the design system and the page. Style components
+ * with StyleX (`stylex.create`), not here. The page colors are StyleX tokens,
+ * so `src/routes/__root.tsx` sets them on `<html>`.
+ */
+@import "@frontendista/design-system/reset.css";
+
+html {
+	/* `DESIGN.md` of the design system does not specify a font yet. */
+	font-family:
+		ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+		"Noto Color Emoji";
+}
+
+html,
+body,
+#app {
+	min-height: 100%;
+}
+
+body {
+	/*
+	 * The viewport uses `viewport-fit=cover` (see `src/routes/__root.tsx`), so the
+	 * page goes below the notch, the rounded corners, and the home indicator of a
+	 * phone. This padding keeps the content in the safe area. The value is 0 on
+	 * screens without these parts. A layout with a full-width header or
+	 * background can move this padding to its content containers.
+	 */
+	padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+		env(safe-area-inset-left);
+}

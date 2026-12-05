@@ -1,0 +1,7 @@
+[tools]
+node = "26.14.0"
+pnpm = "12.26.0"
+
+[settings]
+minimum_release_age = "1d"
+minimum_release_age_excludes = ["node", "pnpm"]

@@ -1,0 +1,22 @@
+# Dependencies
+node_modules
+
+# Build output of all commands (see `getAppDir` in vite.config.ts)
+.dist
+
+# Temporary files of the TanStack Router plugin
+.tanstack
+
+# Environment variables. `.env.example` is the only committed env file.
+.env
+.env.*
+!.env.example
+
+# Playwright reports. The results are in `.dist/e2e/test-results`.
+playwright-report
+
+# Local tool state
+.vercel
+.claude/settings.local.json
+.idea
+.DS_Store
