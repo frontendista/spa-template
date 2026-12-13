@@ -192,8 +192,8 @@ importers:
         specifier: 0.5.3
         version: 0.5.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@frontendista/design-system':
-        specifier: github:frontendista/design-system#d2534c924be98ae019da747293bf68937bf20a29
-        version: https://codeload.github.com/frontendista/design-system/tar.gz/d2534c924be98ae019da747293bf68937bf20a29(@stylexjs/stylex@0.19.2)
+        specifier: github:frontendista/design-system#0e55c6cd8c9f62a2367dd3161915fa63ab45c8ef
+        version: https://codeload.github.com/frontendista/design-system/tar.gz/0e55c6cd8c9f62a2367dd3161915fa63ab45c8ef(@stylexjs/stylex@0.19.2)
       '@lingui/core':
         specifier: 6.12.0
         version: 6.12.0(@babel/core@7.29.16(supports-color@7.2.0))
@@ -545,8 +545,8 @@ packages:
     version: 0.1.0
     engines: {node: 26.x}
 
-  '@frontendista/design-system@https://codeload.github.com/frontendista/design-system/tar.gz/d2534c924be98ae019da747293bf68937bf20a29':
-    resolution: {gitHosted: true, integrity: sha512-tpeGPnXqjY79iAgq84FQ0eXwqk2Ri2sOES3G3F39199N8TZDPWvVan9JeEkW4HM+QsRSQIYhliqoVwzJM+8DTQ==, tarball: https://codeload.github.com/frontendista/design-system/tar.gz/d2534c924be98ae019da747293bf68937bf20a29}
+  '@frontendista/design-system@https://codeload.github.com/frontendista/design-system/tar.gz/0e55c6cd8c9f62a2367dd3161915fa63ab45c8ef':
+    resolution: {gitHosted: true, integrity: sha512-cqjGZhQApKvhV+c1gQdd2JNdSyL2Nuf245QXoAwrKVT6HzvvjCgAgpRmdkLwVzp4KC9brjld62ddb2i44Y5RSA==, tarball: https://codeload.github.com/frontendista/design-system/tar.gz/0e55c6cd8c9f62a2367dd3161915fa63ab45c8ef}
     version: 0.0.0
     engines: {node: 26.x}
     peerDependencies:
@@ -3895,7 +3895,7 @@ snapshots:
       - svelte
       - vite-plus
 
-  '@frontendista/design-system@https://codeload.github.com/frontendista/design-system/tar.gz/d2534c924be98ae019da747293bf68937bf20a29(@stylexjs/stylex@0.19.2)':
+  '@frontendista/design-system@https://codeload.github.com/frontendista/design-system/tar.gz/0e55c6cd8c9f62a2367dd3161915fa63ab45c8ef(@stylexjs/stylex@0.19.2)':
     dependencies:
       '@stylexjs/stylex': 0.19.2
 

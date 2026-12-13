@@ -34,7 +34,7 @@
 	"dependencies": {
 		"@dnd-kit/helpers": "0.5.3",
 		"@dnd-kit/react": "0.5.3",
-		"@frontendista/design-system": "github:frontendista/design-system#d2534c924be98ae019da747293bf68937bf20a29",
+		"@frontendista/design-system": "github:frontendista/design-system#0e55c6cd8c9f62a2367dd3161915fa63ab45c8ef",
 		"@lingui/core": "6.12.0",
 		"@lingui/react": "6.12.0",
 		"@stylexjs/stylex": "0.19.2",
