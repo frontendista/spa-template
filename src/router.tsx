@@ -29,8 +29,9 @@ export function getRouter() {
 				{children}
 			</AppProviders>
 		),
-		// The routes do not know the locale prefix. `input` removes it from the URL (`/cs/about` → `/about`). `output` adds
-		// the prefix of the current URL to each link (`/about` → `/cs/about`).
+		// The routes do not know the locale prefix. `input` removes it from the URL
+		// (`/cs/about` → `/about`). `output` adds the prefix of the current URL to
+		// each link (`/about` → `/cs/about`).
 		rewrite: {
 			input: ({ url }) => {
 				url.pathname = delocalizePath(url.pathname);

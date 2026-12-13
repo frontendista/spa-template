@@ -71,9 +71,9 @@ function toVercelPath(path: string) {
 }
 
 // Vercel sends `/404.html` with status 404 for each URL that matches no file
-// and no rewrite. The build prerenders the pages with static paths. A page with a dynamic path (`/posts/$postId`) needs a rewrite
-// to the SPA shell of its locale. Other rewrites would send status 200 for
-// URLs that do not exist.
+// and no rewrite. The build prerenders the pages with static paths. A page
+// with a dynamic path (`/posts/$postId`) needs a rewrite to the SPA shell of
+// its locale. Other rewrites would send status 200 for URLs that do not exist.
 test("vercel.json sends each page with a dynamic path to the SPA shell", () => {
 	const otherLocales = localeCodes.filter((locale) => locale !== defaultLocale);
 	const expected = getRoutePaths()

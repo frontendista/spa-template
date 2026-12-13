@@ -4,5 +4,6 @@
 		"vitest.explorer",
 		"ms-playwright.playwright",
 		"editorconfig.editorconfig"
-	]
+	],
+	"unwantedRecommendations": ["esbenp.prettier-vscode", "dbaeumer.vscode-eslint"]
 }

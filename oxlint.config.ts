@@ -102,8 +102,9 @@ export default defineConfig({
 			},
 		},
 	],
-	// oxlint (1.95) does not take `env` from the configurations in `extends`, so
-	// set the environments of the presets (browser globals) here again.
+	// oxlint (checked with 1.97) does not take `env` from the configurations in
+	// `extends`, so set the environments of the presets (browser globals) here
+	// again.
 	env: {
 		...base.env,
 		...react.env,

@@ -13,7 +13,7 @@ Run this skill one time, in a new repository that the user made from this templa
 - Do not invent values. If the user does not know a value yet, keep the template value and add the item to the follow-up list (step 6).
 - Do not change files before the user confirms the summary (end of step 2).
 - Do not rewrite the Git history, and do not commit, without approval from the user.
-- Do not run `pnpm approve`, and do not change the permission decisions in `pnpm-workspace.yaml` (`allowBuilds` and the approved skills). The template decides what dependencies may do. Ignore the "Packages awaiting approval" message of `pnpm install`.
+- Do not run `pnpm approve`, and do not change the permission decisions in `pnpm-workspace.yaml` (`allowBuilds`, `trustPolicyExclude`, and `minimumReleaseAgeExclude`, except the clean-up in step 3). The template decides what dependencies may do. Ignore the "Packages awaiting approval" message of `pnpm install`.
 
 ## 1. Check the start state
 
