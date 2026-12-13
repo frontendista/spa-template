@@ -3,6 +3,10 @@ import { expect, test } from "@playwright/test";
 test("keyboard user skips to the main content", async ({ page }) => {
 	await page.goto("/");
 	await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+	// The prerendered page shows before the app hydrates it. Before that, the
+	// link has no click handler, and the browser adds `#main` to the URL. So
+	// wait until the page has loaded all its files.
+	await page.waitForLoadState("networkidle");
 
 	await page.keyboard.press("Tab");
 	await expect(page.getByRole("link", { name: "Skip to main content" })).toBeFocused();
