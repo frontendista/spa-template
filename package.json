@@ -73,6 +73,8 @@
 		"@types/react": "19.3.3",
 		"@types/react-dom": "19.3.0",
 		"@vitejs/plugin-react": "6.3.0",
+		"browserslist": "4.29.6",
+		"browserslist-to-esbuild": "2.1.1",
 		"jsdom": "31.0.1",
 		"knip": "6.55.0",
 		"oxfmt": "0.82.0",
@@ -83,6 +85,11 @@
 		"vite": "8.4.0",
 		"vitest": "5.1.2"
 	},
+	"browserslist": [
+		"last 2 Chrome versions",
+		"last 2 Firefox versions",
+		"last 2 Safari versions"
+	],
 	"engines": {
 		"node": "26.x"
 	},

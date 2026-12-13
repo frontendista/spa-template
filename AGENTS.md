@@ -48,6 +48,7 @@
 - Use StyleX for states that come from props or state (`stylex.props(styles.link, current && styles.current)`). StyleX does not support attribute selectors.
 - For large movements, use `useReducedMotion()` and show a static version.
 - Use `dvh`, not `vh`. Keep content in the safe area.
+- The supported browsers are `browserslist` in `package.json` (StyleX reads it, and `vite.config.ts` gives it to Vite). Do not add CSS polyfills or fallbacks for older browsers.
 
 ## Testing
 
