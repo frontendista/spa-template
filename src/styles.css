@@ -1,9 +1,10 @@
 /*
- * Global styles: the reset of the design system and the page. Style components
- * with StyleX (`stylex.create`), not here. The page colors are StyleX tokens,
- * so `src/routes/__root.tsx` sets them on `<html>`.
+ * Global styles: the reset and the theme of the design system, and the page.
+ * Style components with StyleX (`stylex.create`), not here. The page colors
+ * are StyleX tokens, so `src/routes/__root.tsx` sets them on `<html>`.
  */
 @import "@frontendista/design-system/reset.css";
+@import "@frontendista/design-system/theme.css";
 
 html {
 	/* `DESIGN.md` of the design system does not specify a font yet. */

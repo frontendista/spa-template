@@ -240,6 +240,26 @@ const port = 3000;
  */
 const designSystem = "@frontendista/design-system";
 
+/** A browser version in the format of Lightning CSS. */
+function browserVersion(major: number, minor = 0) {
+	return major * 65_536 + minor * 256;
+}
+
+/**
+ * The oldest browsers of the app. The color tokens of the design system use
+ * `light-dark()`, and `@frontendista/design-system/theme.css` selects the
+ * theme. These browsers support `light-dark()`, so Lightning CSS keeps it. For
+ * older browsers, it adds a polyfill that `data-theme` cannot control. Keep the
+ * same targets as the design site of `@frontendista/design-system`.
+ */
+const cssTargets = {
+	chrome: browserVersion(123),
+	edge: browserVersion(123),
+	firefox: browserVersion(120),
+	safari: browserVersion(17, 5),
+	ios_saf: browserVersion(17, 5),
+};
+
 type SiteEnvironment = "development" | "preview" | "production";
 
 /**
@@ -337,6 +357,9 @@ export default defineConfig(({ command, mode }) => {
 		// Browser files: use only the content hash as the file name (for example,
 		// `assets/sgItJbUf.js`, not `assets/index-sgItJbUf.js`).
 		build: {
+			// The same browsers as `cssTargets`, for the CSS that Vite minifies
+			// (`src/styles.css` with the theme of the design system).
+			cssTarget: ["chrome123", "edge123", "firefox120", "safari17.5", "ios17.5"],
 			rolldownOptions: {
 				output: {
 					// All environments. The server build also writes the URLs of assets
@@ -390,7 +413,10 @@ export default defineConfig(({ command, mode }) => {
 			// serves the CSS at `/virtual:stylex.css` (see `src/routes/__root.tsx`).
 			stylex({
 				dev: command === "serve",
-				lightningcssOptions: { minify: command === "build" },
+				lightningcssOptions: {
+					minify: command === "build",
+					targets: cssTargets,
+				},
 				externalPackages: [designSystem],
 			}),
 			// Compiles the Lingui macros and the catalogs (`*.po`).

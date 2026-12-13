@@ -21,27 +21,27 @@ Run this skill one time, in a new repository that the user made from this templa
 2. Make sure that `git status` is clean. If not, ask the user what to do.
 3. Run `git log --oneline`. If it shows the commits of the template, tell the user that a new project should not keep the history of the template. Do not change the history yourself.
 4. Install the tools: `mise install`, `pnpm install`, `pnpm exec playwright install chromium`.
-5. Run `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm knip`, and `pnpm test:e2e`. If a check fails before you change anything, stop and tell the user.
+5. Run `pnpm check` and `pnpm test:e2e`. If a check fails before you change anything, stop and tell the user.
 
 ## 2. Ask about the app
 
 Ask these questions in this order. Read the files in the "Used in" column before you ask, so that you can explain the choices.
 
-| #   | Question                                                                                                                                                     | Default                                                                                                             | Used in                                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| 1   | The name of the app                                                                                                                                          | —                                                                                                                   | `site.ts`, `og-image.html`, `README.md`        |
-| 2   | The short name under the home screen icon (12 characters or less)                                                                                            | The name, if it is short enough                                                                                     | `site.ts`                                      |
-| 3   | One sentence about the app (search results, link previews)                                                                                                   | —                                                                                                                   | `site.ts`, `og-image.html`, `README.md`        |
-| 4   | The package name                                                                                                                                             | The name in kebab-case                                                                                              | `package.json`, workspace file                 |
-| 5   | The default locale (the language of the text in the code), and the other locales. For each locale: the code and the language name in that language.          | The template locales (`en`, `cs`, `he`)                                                                             | `src/config/i18n.ts`, `src/locales/`           |
-| 6   | Translations: do you translate the messages, or does the user give them?                                                                                     | You translate, the user reviews                                                                                     | `src/locales/<locale>/messages.po`             |
-| 7   | The page background color (also the theme color: browser toolbar, title bar of the installed app), and the icon background color                             | `colors.background` of the design system (black, and paper in the light color scheme), the logo color for the icons | `site.ts`, `__root.tsx`, `generate-icons.mjs`  |
-| 8   | The logo: the path to a square SVG file                                                                                                                      | Keep the template logo for now                                                                                      | `public/icon.svg`                              |
-| 9   | The link preview image: text and colors                                                                                                                      | The name, the sentence, and the theme color                                                                         | `scripts/og-image.html`                        |
-| 10  | The license: MIT (copyright holder and year), another license, or not open source                                                                            | MIT, the current year                                                                                               | `LICENSE`, `package.json`                      |
-| 11  | The template libraries that the app will use (multiple choice: the list is `ignoreDependencies` in `knip.jsonc`)                                             | None                                                                                                                | `package.json`, `knip.jsonc`                   |
-| 12  | The example pages: keep the home page and the about page as placeholders, or replace them now with pages of the app (which pages?)                           | Keep them                                                                                                           | `src/routes/`, `e2e/template/`                 |
-| 13  | Other origins that the app will use (API, CDN, fonts, images, analytics), sign-in in a popup window, and browser features (camera, geolocation, and similar) | None                                                                                                                | `vercel.json` (see `docs/security-headers.md`) |
+| #   | Question                                                                                                                                                     | Default                                                                                                             | Used in                                       |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| 1   | The name of the app                                                                                                                                          | —                                                                                                                   | `site.ts`, `og-image.html`, `README.md`       |
+| 2   | The short name under the home screen icon (12 characters or less)                                                                                            | The name, if it is short enough                                                                                     | `site.ts`                                     |
+| 3   | One sentence about the app (search results, link previews)                                                                                                   | —                                                                                                                   | `site.ts`, `og-image.html`, `README.md`       |
+| 4   | The package name                                                                                                                                             | The name in kebab-case                                                                                              | `package.json`, workspace file                |
+| 5   | The default locale (the language of the text in the code), and the other locales. For each locale: the code and the language name in that language.          | The template locales (`en`, `cs`, `he`)                                                                             | `src/config/i18n.ts`, `src/locales/`          |
+| 6   | Translations: do you translate the messages, or does the user give them?                                                                                     | You translate, the user reviews                                                                                     | `src/locales/<locale>/messages.po`            |
+| 7   | The page background color (also the theme color: browser toolbar, title bar of the installed app), and the icon background color                             | `colors.background` of the design system (black, and paper in the light color scheme), the logo color for the icons | `site.ts`, `__root.tsx`, `generate-icons.mjs` |
+| 8   | The logo: the path to a square SVG file                                                                                                                      | Keep the template logo for now                                                                                      | `public/icon.svg`                             |
+| 9   | The link preview image: text and colors                                                                                                                      | The name, the sentence, and the theme color                                                                         | `scripts/og-image.html`                       |
+| 10  | The license: MIT (copyright holder and year), another license, or not open source                                                                            | MIT, the current year                                                                                               | `LICENSE`, `package.json`                     |
+| 11  | The template libraries that the app will use (multiple choice: the list is `ignoreDependencies` in `knip.jsonc`)                                             | None                                                                                                                | `package.json`, `knip.jsonc`                  |
+| 12  | The example pages: keep the home page and the about page as placeholders, or replace them now with pages of the app (which pages?)                           | Keep them                                                                                                           | `src/routes/`, `e2e/template/`                |
+| 13  | Other origins that the app will use (API, CDN, fonts, images, analytics), sign-in in a popup window, and browser features (camera, geolocation, and similar) | None                                                                                                                | `vercel.json`                                 |
 
 Then show a summary of all answers. Change files only after the user confirms it.
 
@@ -79,9 +79,9 @@ Pages and tests:
 - Change the values in `e2e/template/` to the values of the app: the site name, the page titles, the headings, the links, and the locales (the tests use `cs` as a locale with a prefix and `he` as a right-to-left locale). Do not remove the keyboard and screen reader tests: change them to use two pages of the app that have links to each other.
 - When the app has no right-to-left locale or only one locale, remove the tests that need it, and change the related rules in `AGENTS.md`. Tell the user which tests you removed.
 
-Security headers (answer 13, see `docs/security-headers.md`):
+Security headers (answer 13):
 
-- Add each origin to the applicable directive of the Content Security Policy in `vercel.json`.
+- Add each origin to the applicable directive of the Content Security Policy in `vercel.json`. When you add a directive that the policy does not have yet (for example, `connect-src`), include `'self'`.
 - For sign-in in a popup window, change `Cross-Origin-Opener-Policy`. For browser features, change `Permissions-Policy`. For files that other sites load, change `Cross-Origin-Resource-Policy`.
 
 ## 4. Remove the template leftovers
@@ -93,14 +93,14 @@ Security headers (answer 13, see `docs/security-headers.md`):
 
 ## 5. Verify
 
-Run `pnpm format`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm knip`, and `pnpm test:e2e`. All must pass. Fix the cause of each failure.
+Run `pnpm format`, `pnpm check`, and `pnpm test:e2e`. All must pass. Fix the cause of each failure.
 
 ## 6. Hand over
 
 Tell the user what you changed, and give the follow-up list. It contains the values that the user did not know yet, the messages without translations, and these manual steps:
 
-- [ ] Create the Vercel project and set it up (see "Vercel project" in `docs/deployment.md`).
-- [ ] Add the production domain in Vercel. Make the shortest domain the primary one: the build uses it for all site URLs (see "Domains" in `docs/deployment.md`). After you add or change a domain, deploy again.
+- [ ] Create the Vercel project. Set the environment variable `ENABLE_EXPERIMENTAL_COREPACK=1`, so that Vercel uses the pnpm version of `packageManager`. Keep **Automatically expose System Environment Variables** on: the build reads `VERCEL_ENV`, `VERCEL_URL`, and `VERCEL_PROJECT_PRODUCTION_URL`.
+- [ ] Add the production domain in Vercel. Make the shortest domain the primary one, and redirect the other domains to it: the build uses it for all site URLs (`getSiteUrls` in `vite.config.ts`). After you add or change a domain, deploy again.
 - [ ] In the build log of the first deployment, make sure that the install step uses the pinned pnpm version.
 - [ ] Make sure that the Open Graph tags, the canonical URLs, and the sitemap use the production domain: `curl -s https://<domain>/ | grep -e og: -e canonical` and `curl -s https://<domain>/robots.txt`.
 - [ ] Make sure that a preview deployment uses its own URL and has `noindex`: `curl -s https://<deployment-url>/ | grep -e canonical -e robots`.

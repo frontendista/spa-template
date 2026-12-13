@@ -4,9 +4,11 @@ packages:
 # --- Supply-chain hardening -------------------------------------------------
 # Reference: https://pnpm.io/supply-chain-security
 
-# Do not resolve package versions that are less than 7 days old (in minutes).
-# pnpm also re-checks the existing lockfile entries against this rule.
-minimumReleaseAge: 10080
+# Do not resolve package versions that are less than 1 day old (in minutes).
+# The same rule is in all Frontendista repositories (approved by the project
+# owner on 2026-12-13). pnpm also re-checks the existing lockfile entries
+# against this rule.
+minimumReleaseAge: 1440
 # Fail the install when no version satisfies the age rule (no fallback to a
 # newer version).
 minimumReleaseAgeStrict: true
@@ -19,19 +21,6 @@ minimumReleaseAgeIgnoreMissingTime: false
 # each entry with a version when that version is older than the minimum
 # release age.
 minimumReleaseAgeExclude:
-  # tsrs (Rust port of the TypeScript 7 compiler). Approved by the project
-  # owner on 2026-12-05 to use the latest version. Published on 2026-12-03.
-  # The @tsrs/* platform binaries are from the same release run, with
-  # provenance from github.com/oxc-project/tsrs.
-  - "tsrs@7.1.0-beta.tsrs9"
-  - "@tsrs/darwin-arm64@7.1.0-beta.tsrs9"
-  - "@tsrs/darwin-x64@7.1.0-beta.tsrs9"
-  - "@tsrs/linux-arm64-gnu@7.1.0-beta.tsrs9"
-  - "@tsrs/linux-arm64-musl@7.1.0-beta.tsrs9"
-  - "@tsrs/linux-x64-gnu@7.1.0-beta.tsrs9"
-  - "@tsrs/linux-x64-musl@7.1.0-beta.tsrs9"
-  - "@tsrs/win32-arm64@7.1.0-beta.tsrs9"
-  - "@tsrs/win32-x64@7.1.0-beta.tsrs9"
   # Shared lint, format, and TypeScript presets of the project owner.
   # Approved by the project owner on 2026-12-11 for all versions, so that
   # changes to the presets are available immediately.

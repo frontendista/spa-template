@@ -18,9 +18,9 @@ runs:
         # The release age of the mise binary that the action downloads (the
         # default of the action is 24h). This is not a copy of the setting in
         # mise.toml: the action selects mise before mise reads mise.toml, and
-        # mise.toml applies only to the tools. Keep the same 7 days as
+        # mise.toml applies only to the tools. Keep the same 1 day as
         # mise.toml and `minimumReleaseAge` in pnpm-workspace.yaml.
-        minimum_release_age: 7d
+        minimum_release_age: 1d
         cache_save: ${{ inputs.save-cache }}
 
     - id: pnpm-store

@@ -139,7 +139,7 @@ test("app icons have the sizes that the page and the manifest declare", async ({
 });
 
 test("user sees pages without horizontal scrolling", async ({ page }) => {
-	for (const url of ["/", "/about", "/this-page-does-not-exist"]) {
+	for (const url of ["/", "/about", "/he/about", "/this-page-does-not-exist"]) {
 		await page.goto(url);
 		await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 

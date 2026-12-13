@@ -3,7 +3,7 @@
 ## Tools
 
 - Use pnpm. Do not use npm, yarn, or bun.
-- After each change, run `pnpm format`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm knip`. All must pass with no errors and no warnings.
+- After each change, run `pnpm format`, then `pnpm check` (format, lint, types, integration tests, knip). All must pass with no errors and no warnings.
 - Before you finish a task that changes behavior, run `pnpm test:e2e`.
 - Do not run watch or UI modes (`pnpm test:watch`, `pnpm test:e2e:ui`).
 - After you add, rename, or remove a file in `src/routes/`, run `pnpm generate-routes`. Do not edit `src/routeTree.gen.ts`.
@@ -59,7 +59,7 @@
 
 ## Security
 
-- When the app uses another origin (API, CDN, script, font, image), add it to the Content Security Policy in `vercel.json` (see `docs/security-headers.md`).
+- When the app uses another origin (API, CDN, script, font, image), add it to the Content Security Policy in `vercel.json`. When you add a directive that the policy does not have yet (for example, `connect-src`), include `'self'`: a directive replaces `default-src` for its resource type.
 - Do not add `'unsafe-eval'` or `*` sources without approval from the user.
 
 ## Dependencies

@@ -46,11 +46,12 @@ const stylexDev = import.meta.env.DEV
 
 const styles = stylex.create({
 	/**
-	 * Dark by default, light with `prefers-color-scheme: light`. Keep
+	 * The theme comes from `@frontendista/design-system/theme.css` (see
+	 * `src/styles.css`): dark by default, light with `prefers-color-scheme:
+	 * light`. Do not set `colorScheme` here: it can override `data-theme`. Keep
 	 * `site.themeColor` equal to the background.
 	 */
 	page: {
-		colorScheme: "dark light",
 		backgroundColor: colors.background,
 		color: colors.contentPrimary,
 	},
