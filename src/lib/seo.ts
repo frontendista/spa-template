@@ -21,6 +21,16 @@ function getOpenGraphLocale(locale: Locale) {
 }
 
 /**
+ * `true` when the router shows the not-found page: a URL that matches no route
+ * matches only the root route, and a loader that throws `notFound()` sets the
+ * status of its match.
+ */
+export function isNotFound(matches: AnyRouteMatch[]) {
+	const page = matches.at(-1);
+	return page?.routeId === rootRouteId || matches.some((match) => match.status === "notFound");
+}
+
+/**
  * The search engine tags of the current page, for the `head` of the root
  * route. Page routes add only their title and description (`getPageMeta`).
  *
@@ -31,10 +41,10 @@ function getOpenGraphLocale(locale: Locale) {
  *   The other tags do not change.
  * - Not-found page: `noindex`, so that search engines do not add it to their
  *   index. For a URL that matches no file and no rewrite, Vercel sends
- *   `/404.html` with status 404. For a dynamic path whose loader throws
- *   `notFound()`, Vercel sends the SPA shell of the locale with status 200. In
- *   both cases, the browser shows the not-found page. Google reads the
- *   `noindex` that JavaScript adds.
+ *   `/404.html` (the prerendered not-found page, with `noindex` in its HTML)
+ *   with status 404. For a dynamic path whose loader throws `notFound()`,
+ *   Vercel sends the SPA shell of the locale with status 200, and Google reads
+ *   the `noindex` that JavaScript adds.
  * - SPA shell: no other tags. One shell is the HTML of many URLs, so it has no
  *   URL of its own. After the page loads in the browser, the router adds the
  *   tags.
@@ -58,15 +68,8 @@ export function getSeoTags(matches: AnyRouteMatch[], i18n: I18n) {
 	// The tags of all pages: `og:locale`, and `noindex` in a preview build.
 	const common = seo.preview ? [ogLocale, noindex] : [ogLocale];
 	const page = matches.at(-1);
-	// The site is not indexable (`seo.noindex`). Or the page is not found: a
-	// URL that matches no route matches only the root route, and a loader that
-	// throws `notFound()` sets the status of its match.
-	if (
-		seo.noindex ||
-		!page ||
-		page.routeId === rootRouteId ||
-		matches.some((match) => match.status === "notFound")
-	) {
+	// The site is not indexable (`seo.noindex`), or the page is not found.
+	if (seo.noindex || !page || isNotFound(matches)) {
 		return {
 			meta: [ogLocale, noindex],
 			links: [],

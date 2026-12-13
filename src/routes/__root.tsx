@@ -8,13 +8,13 @@ import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import * as stylex from "@stylexjs/stylex";
 
 import { ErrorPage } from "$/components/layout/error-page";
-import { NotFoundPage } from "$/components/layout/not-found-page";
+import { NotFoundPage, notFoundTitle } from "$/components/layout/not-found-page";
 import { RouteAnnouncer } from "$/components/layout/route-announcer";
 import { SkipLink } from "$/components/layout/skip-link";
 import { site } from "$/config/site";
 import { activateLocale, getPathLocale, getTextDirection } from "$/lib/i18n";
 import { MotionProvider } from "$/lib/motion";
-import { getSeoTags } from "$/lib/seo";
+import { getSeoTags, isNotFound } from "$/lib/seo";
 import styleCss from "$/styles.css?url";
 import type { ParentComponent } from "$/types/component";
 
@@ -130,7 +130,13 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 					name: "viewport",
 					content: "width=device-width, initial-scale=1, viewport-fit=cover",
 				},
-				{ title: i18n._(site.name) },
+				// A page sets its own title (`getPageMeta`). The not-found page has no
+				// route, so the root route sets its title.
+				{
+					title: isNotFound(matches)
+						? `${i18n._(notFoundTitle)} | ${i18n._(site.name)}`
+						: i18n._(site.name),
+				},
 				{
 					name: "description",
 					content: i18n._(site.description),

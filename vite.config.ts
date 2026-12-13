@@ -11,6 +11,7 @@ import { nitro } from "nitro/vite";
 import sonda from "sonda/vite";
 
 import { defaultLocale, localeCodes } from "./src/config/i18n.ts";
+import { notFoundPageHeader } from "./src/config/prerender.ts";
 import vercelConfig from "./vercel.json" with { type: "json" };
 
 /**
@@ -69,20 +70,26 @@ function localeShells() {
 }
 
 /**
- * `/404.html`: the SPA shell of the default locale. Vercel sends it with status
- * 404 for each URL that matches no file and no rewrite.
- * In the browser, the router shows the not-found page in the default locale,
+ * `/404.html`: the not-found page in the default locale. Vercel sends it with
+ * status 404 for each URL that matches no file and no rewrite. In the browser,
+ * the router finds no route for these URLs either, so it shows the same page,
  * also for URLs with a locale prefix (`/cs/...`).
- * The same rules as for `localeShells` apply.
+ *
+ * It is a page, not an SPA shell: React hydrates the not-found page on the HTML
+ * of the not-found page. On the HTML of a shell ("Loading…"), React reports a
+ * hydration error (#418) and renders the page again.
+ *
+ * The build saves only pages with a successful status, so the request has
+ * `notFoundPageHeader`, and the server sends status 200 (`src/start.ts`).
  */
-function notFoundShell() {
+function notFoundPage() {
 	return {
-		path: "/#404",
+		path: "/404",
 		prerender: {
 			outputPath: "/404",
 			autoSubfolderIndex: false,
 			crawlLinks: false,
-			headers: { "X-TSS_SHELL": "true" },
+			headers: { [notFoundPageHeader]: "true" },
 		},
 		sitemap: { exclude: true },
 	};
@@ -422,7 +429,7 @@ export default defineConfig(({ command, mode }) => {
 				sitemap: { host: siteUrl },
 				pages: [
 					...localeShells(),
-					notFoundShell(),
+					notFoundPage(),
 					{ path: "/" },
 					{ path: "/manifest.webmanifest" },
 					{ path: "/robots.txt" },

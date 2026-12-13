@@ -147,17 +147,22 @@ test("search engines do not index the not-found page", async ({ page }) => {
 	await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 });
 
-// Vercel sends `/404.html` (the SPA shell of the default locale) with status
-// 404 for each URL that matches no file and no rewrite (see `rewrites` in
-// vercel.json). `pnpm preview` renders these URLs on the server, so the tests
-// send the file themselves.
+// Vercel sends `/404.html` (the not-found page of the default locale) with
+// status 404 for each URL that matches no file and no rewrite (see `rewrites`
+// in vercel.json). `pnpm preview` renders these URLs on the server, so the
+// tests send the file themselves.
 test("user sees the not-found page from 404.html and goes to the home page of the locale", async ({
 	page,
 }) => {
+	// React reports a hydration error when the HTML of the file does not match
+	// the page that the router shows (see `notFoundPage` in vite.config.ts).
+	const errors: string[] = [];
+	page.on("pageerror", (error) => errors.push(error.message));
 	const notFound = await (await page.request.get("/404.html")).text();
-	// One shell is the HTML of many URLs, so it has no tags of a page.
+	// The file is the not-found page, so crawlers that do not run JavaScript
+	// also see its `noindex`.
 	expect(notFound).not.toContain('rel="canonical"');
-	expect(notFound).not.toContain("noindex");
+	expect(notFound).toContain("noindex");
 
 	const url = "/cs/this-page-does-not-exist";
 	await page.route(`**${url}`, (route) =>
@@ -178,13 +183,18 @@ test("user sees the not-found page from 404.html and goes to the home page of th
 			level: 1,
 		}),
 	).toBeVisible();
+	await expect(page).toHaveTitle("Page not found | SPA Template");
 	await expect(page.locator("html")).toHaveAttribute("lang", "en");
 	await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
 	await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
 	await expectNoAxeViolations(page);
+	await page.waitForLoadState("networkidle");
+	expect(errors).toEqual([]);
 
 	// The link keeps the locale of the URL.
-	await page.getByRole("link", { name: "Go to the home page" }).click();
+	const homeLink = page.getByRole("link", { name: "Go to the home page" });
+	await expect(homeLink).toHaveAttribute("href", "/cs");
+	await homeLink.click();
 
 	await expect(page).toHaveURL("/cs");
 	await expect(
