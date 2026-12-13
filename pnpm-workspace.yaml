@@ -25,6 +25,10 @@ minimumReleaseAgeExclude:
   # Approved by the project owner on 2026-12-11 for all versions, so that
   # changes to the presets are available immediately.
   - "@frontendista/config"
+  # Design tokens, styles, and the theme helper of the project owner.
+  # Approved by the project owner on 2026-12-13 for all versions, so that
+  # changes to the design system are available immediately.
+  - "@frontendista/design-system"
 
 # Fail when a package version has a lower trust level (for example, no
 # provenance or trusted publisher) than its earlier versions.

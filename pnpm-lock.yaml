@@ -192,8 +192,8 @@ importers:
         specifier: 0.5.3
         version: 0.5.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@frontendista/design-system':
-        specifier: github:frontendista/design-system#e78c203e33da03d5cab1599ab5cc65f122589b6b
-        version: https://codeload.github.com/frontendista/design-system/tar.gz/e78c203e33da03d5cab1599ab5cc65f122589b6b(@stylexjs/stylex@0.19.2)
+        specifier: github:frontendista/design-system#d2534c924be98ae019da747293bf68937bf20a29
+        version: https://codeload.github.com/frontendista/design-system/tar.gz/d2534c924be98ae019da747293bf68937bf20a29(@stylexjs/stylex@0.19.2)
       '@lingui/core':
         specifier: 6.12.0
         version: 6.12.0(@babel/core@7.29.16(supports-color@7.2.0))
@@ -260,7 +260,7 @@ importers:
         version: 4.14.1(playwright-core@1.65.1)
       '@frontendista/config':
         specifier: github:frontendista/config#31ede811039f391218d285d2cccbad378ebdc236
-        version: https://codeload.github.com/frontendista/config/tar.gz/31ede811039f391218d285d2cccbad378ebdc236(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(oxfmt@0.82.0)(oxlint-tsgolint@7.0.2009)(oxlint@1.97.0(oxlint-tsgolint@7.0.2009))
+        version: https://codeload.github.com/frontendista/config/tar.gz/31ede811039f391218d285d2cccbad378ebdc236(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))
       '@lingui/cli':
         specifier: 6.12.0
         version: 6.12.0(rolldown@1.3.4)(supports-color@7.2.0)
@@ -544,20 +544,9 @@ packages:
     resolution: {gitHosted: true, integrity: sha512-HPgf9kgXEDEvzhCWdMJufvq/7alWDaiF9+3emkl0CRvs5OM3zotQMaVb8ReR0a7iE66gjZs0FE5WMP3eJcxrsg==, tarball: https://codeload.github.com/frontendista/config/tar.gz/31ede811039f391218d285d2cccbad378ebdc236}
     version: 0.1.0
     engines: {node: 26.x}
-    peerDependencies:
-      oxfmt: '>=0.80.0'
-      oxlint: '>=1.95.0'
-      oxlint-tsgolint: '>=7.0.2009'
-    peerDependenciesMeta:
-      oxfmt:
-        optional: true
-      oxlint:
-        optional: true
-      oxlint-tsgolint:
-        optional: true
 
-  '@frontendista/design-system@https://codeload.github.com/frontendista/design-system/tar.gz/e78c203e33da03d5cab1599ab5cc65f122589b6b':
-    resolution: {gitHosted: true, integrity: sha512-90pzJEf/U2ZzjDb6s0qMQl/IQGibXTLZmql+E1b2FXlT3axN2ndG/YVE8ht3aecavYscyjxj/cmSh/G1qblIvQ==, tarball: https://codeload.github.com/frontendista/design-system/tar.gz/e78c203e33da03d5cab1599ab5cc65f122589b6b}
+  '@frontendista/design-system@https://codeload.github.com/frontendista/design-system/tar.gz/d2534c924be98ae019da747293bf68937bf20a29':
+    resolution: {gitHosted: true, integrity: sha512-tpeGPnXqjY79iAgq84FQ0eXwqk2Ri2sOES3G3F39199N8TZDPWvVan9JeEkW4HM+QsRSQIYhliqoVwzJM+8DTQ==, tarball: https://codeload.github.com/frontendista/design-system/tar.gz/d2534c924be98ae019da747293bf68937bf20a29}
     version: 0.0.0
     engines: {node: 26.x}
     peerDependencies:
@@ -3893,7 +3882,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@frontendista/config@https://codeload.github.com/frontendista/config/tar.gz/31ede811039f391218d285d2cccbad378ebdc236(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(oxfmt@0.82.0)(oxlint-tsgolint@7.0.2009)(oxlint@1.97.0(oxlint-tsgolint@7.0.2009))':
+  '@frontendista/config@https://codeload.github.com/frontendista/config/tar.gz/31ede811039f391218d285d2cccbad378ebdc236(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))':
     dependencies:
       '@stylistic/eslint-plugin': 6.0.1(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(oxlint@1.97.0(oxlint-tsgolint@7.0.2009))
     optionalDependencies:
@@ -3901,9 +3890,12 @@ snapshots:
       oxlint: 1.97.0(oxlint-tsgolint@7.0.2009)
       oxlint-tsgolint: 7.0.2009
     transitivePeerDependencies:
+      - '@astrojs/compiler-rs'
       - eslint
+      - svelte
+      - vite-plus
 
-  '@frontendista/design-system@https://codeload.github.com/frontendista/design-system/tar.gz/e78c203e33da03d5cab1599ab5cc65f122589b6b(@stylexjs/stylex@0.19.2)':
+  '@frontendista/design-system@https://codeload.github.com/frontendista/design-system/tar.gz/d2534c924be98ae019da747293bf68937bf20a29(@stylexjs/stylex@0.19.2)':
     dependencies:
       '@stylexjs/stylex': 0.19.2
 
