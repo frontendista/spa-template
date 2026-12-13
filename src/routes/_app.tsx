@@ -3,6 +3,7 @@ import { Outlet, createFileRoute } from "@tanstack/react-router";
 
 import { LanguageSwitcher } from "$/components/layout/language-switcher";
 import { Main } from "$/components/layout/main";
+import { ThemeSwitcher } from "$/components/layout/theme-switcher";
 import type { VoidComponent } from "$/types/component";
 
 const styles = stylex.create({
@@ -26,6 +27,7 @@ const AppLayout: VoidComponent = () => (
 	<Main style={styles.main}>
 		<Outlet />
 		<LanguageSwitcher />
+		<ThemeSwitcher />
 	</Main>
 );
 

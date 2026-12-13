@@ -18,6 +18,10 @@ msgstr "About"
 msgid "An unexpected error occurred. Try again."
 msgstr "An unexpected error occurred. Try again."
 
+#. Theme option.
+msgid "Dark"
+msgstr "Dark"
+
 msgid "Go to the home page"
 msgstr "Go to the home page"
 
@@ -26,6 +30,10 @@ msgstr "Language"
 
 msgid "Learn what this app is and who makes it."
 msgstr "Learn what this app is and who makes it."
+
+#. Theme option.
+msgid "Light"
+msgstr "Light"
 
 msgid "Loading…"
 msgstr "Loading…"
@@ -49,8 +57,16 @@ msgstr "SPA Template"
 msgid "site.shortName"
 msgstr "SPA Template"
 
+#. Theme option: use the light or dark theme of the browser.
+msgid "System"
+msgstr "System"
+
 msgid "The page that you requested does not exist."
 msgstr "The page that you requested does not exist."
+
+#. Label of the light, dark, and system theme options.
+msgid "Theme"
+msgstr "Theme"
 
 msgid "Try again"
 msgstr "Try again"

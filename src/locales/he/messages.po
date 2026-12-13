@@ -18,6 +18,10 @@ msgstr "אודות"
 msgid "An unexpected error occurred. Try again."
 msgstr "אירעה שגיאה בלתי צפויה. נסו שוב."
 
+#. Theme option.
+msgid "Dark"
+msgstr "כהה"
+
 msgid "Go to the home page"
 msgstr "מעבר לדף הבית"
 
@@ -26,6 +30,10 @@ msgstr "שפה"
 
 msgid "Learn what this app is and who makes it."
 msgstr "למדו מהי האפליקציה הזו ומי מפתח אותה."
+
+#. Theme option.
+msgid "Light"
+msgstr "בהיר"
 
 msgid "Loading…"
 msgstr "טוען…"
@@ -49,8 +57,16 @@ msgstr "תבנית SPA"
 msgid "site.shortName"
 msgstr "תבנית SPA"
 
+#. Theme option: use the light or dark theme of the browser.
+msgid "System"
+msgstr "לפי המערכת"
+
 msgid "The page that you requested does not exist."
 msgstr "הדף שביקשת אינו קיים."
+
+#. Label of the light, dark, and system theme options.
+msgid "Theme"
+msgstr "ערכת נושא"
 
 msgid "Try again"
 msgstr "נסו שוב"

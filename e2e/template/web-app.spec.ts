@@ -87,6 +87,29 @@ test("page head agrees with the manifest", async ({ page }) => {
 	expect(iosTitle?.length).toBeLessThanOrEqual(12);
 });
 
+/** The background color of the page, as `rgb(...)`. */
+function getPageBackground(page: Page) {
+	return page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+}
+
+/** The color that the browser gives to its title bar, as `rgb(...)`. */
+function getTitleBarColor(page: Page) {
+	return page.evaluate(() => {
+		// The browser uses the first tag whose `media` matches.
+		const tag = [...document.querySelectorAll('meta[name="theme-color"]')].find((meta) => {
+			const media = meta.getAttribute("media");
+			return !media || matchMedia(media).matches;
+		});
+		// The browser converts the color to `rgb(...)`, as for the page background.
+		const probe = document.createElement("div");
+		probe.style.color = tag?.getAttribute("content") ?? "";
+		document.body.append(probe);
+		const rgb = getComputedStyle(probe).color;
+		probe.remove();
+		return rgb;
+	});
+}
+
 // The browser paints the title bar of the installed app (and the toolbar of
 // mobile browsers) with the theme color. When it is the page background, the
 // title bar looks like a part of the page. The page is dark by default and
@@ -103,21 +126,31 @@ for (const colorScheme of ["dark", "light"] as const) {
 		});
 
 		await page.emulateMedia({ colorScheme });
-		const [pageBackground, themeRgb] = await page.evaluate(() => {
-			// The browser uses the first tag whose `media` matches.
-			const tag = [...document.querySelectorAll('meta[name="theme-color"]')].find((meta) => {
-				const media = meta.getAttribute("media");
-				return !media || matchMedia(media).matches;
-			});
-			// The browser converts the color to `rgb(...)`, as for the page background.
-			const probe = document.createElement("div");
-			probe.style.color = tag?.getAttribute("content") ?? "";
-			document.body.append(probe);
-			const rgb = getComputedStyle(probe).color;
-			probe.remove();
-			return [getComputedStyle(document.documentElement).backgroundColor, rgb];
-		});
-		expect(pageBackground).toBe(themeRgb);
+		expect(await getTitleBarColor(page)).toBe(await getPageBackground(page));
+	});
+
+	// A theme switch sets `data-theme` on `<html>`
+	// (`@frontendista/design-system/theme.css`). Then the page does not follow
+	// the system theme, and the title bar must not follow it either.
+	test(`title bar has the color of the theme that the page selects (system: ${colorScheme})`, async ({
+		page,
+	}) => {
+		await page.emulateMedia({ colorScheme });
+		await page.goto("/");
+
+		// The last step removes `data-theme`: the page follows the system theme again.
+		for (const theme of ["dark", "light", undefined]) {
+			await page.evaluate((value) => {
+				if (value) {
+					document.documentElement.dataset["theme"] = value;
+				} else {
+					delete document.documentElement.dataset["theme"];
+				}
+			}, theme);
+
+			const pageBackground = await getPageBackground(page);
+			await expect.poll(() => getTitleBarColor(page), `data-theme: ${theme}`).toBe(pageBackground);
+		}
 	});
 }
 

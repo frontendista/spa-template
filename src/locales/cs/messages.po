@@ -18,6 +18,10 @@ msgstr "O nás"
 msgid "An unexpected error occurred. Try again."
 msgstr "Došlo k neočekávané chybě. Zkuste to znovu."
 
+#. Theme option.
+msgid "Dark"
+msgstr "Tmavý"
+
 msgid "Go to the home page"
 msgstr "Přejít na úvodní stránku"
 
@@ -26,6 +30,10 @@ msgstr "Jazyk"
 
 msgid "Learn what this app is and who makes it."
 msgstr "Zjistěte, co je tato aplikace a kdo ji vytváří."
+
+#. Theme option.
+msgid "Light"
+msgstr "Světlý"
 
 msgid "Loading…"
 msgstr "Načítání…"
@@ -49,8 +57,16 @@ msgstr "Šablona SPA"
 msgid "site.shortName"
 msgstr "Šablona SPA"
 
+#. Theme option: use the light or dark theme of the browser.
+msgid "System"
+msgstr "Podle systému"
+
 msgid "The page that you requested does not exist."
 msgstr "Požadovaná stránka neexistuje."
+
+#. Label of the light, dark, and system theme options.
+msgid "Theme"
+msgstr "Motiv"
 
 msgid "Try again"
 msgstr "Zkusit znovu"

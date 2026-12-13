@@ -41,8 +41,10 @@ export const site = {
 	 * toolbar of mobile browsers. Use the background color of the page
 	 * (`colors.background` of `@frontendista/design-system`: `palette.black`, and
 	 * `palette.paper` with `prefers-color-scheme: light`), so the title bar
-	 * looks like a part of the page. The web app manifest has one color, so it
-	 * uses `dark` for `theme_color` and `background_color`
+	 * looks like a part of the page. When the user selects a theme, `themeScript`
+	 * of `@frontendista/design-system/theme` gives the browser UI the color of
+	 * that theme (see `src/routes/__root.tsx`). The web app manifest has one
+	 * color, so it uses `dark` for `theme_color` and `background_color`
 	 * (`src/routes/manifest[.]webmanifest.ts`): dark is the default.
 	 */
 	themeColor: {

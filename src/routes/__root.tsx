@@ -1,9 +1,15 @@
+import { themeScript } from "@frontendista/design-system/theme";
 import { colors } from "@frontendista/design-system/tokens.stylex";
 import type { I18n } from "@lingui/core";
 import { useLingui } from "@lingui/react/macro";
 import type { QueryClient } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-import { HeadContent, Scripts, createRootRouteWithContext } from "@tanstack/react-router";
+import {
+	HeadContent,
+	ScriptOnce,
+	Scripts,
+	createRootRouteWithContext,
+} from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import * as stylex from "@stylexjs/stylex";
 
@@ -48,8 +54,9 @@ const styles = stylex.create({
 	/**
 	 * The theme comes from `@frontendista/design-system/theme.css` (see
 	 * `src/styles.css`): dark by default, light with `prefers-color-scheme:
-	 * light`. Do not set `colorScheme` here: it can override `data-theme`. Keep
-	 * `site.themeColor` equal to the background.
+	 * light`, or the theme that the user selects (`data-theme`, see
+	 * `ThemeSwitcher`). Do not set `colorScheme` here: it can override
+	 * `data-theme`. Keep `site.themeColor` equal to the background.
 	 */
 	page: {
 		backgroundColor: colors.background,
@@ -74,10 +81,14 @@ const RootDocument: ParentComponent = ({ children }) => {
 		// `translate="no"`: browsers do not offer to translate the app. The app has
 		// its own translations (language switcher), and a browser translation changes
 		// the DOM that React controls.
+		// `suppressHydrationWarning`: the theme script adds `data-theme` before
+		// hydration. It applies only to the attributes of `<html>`, not to its
+		// children.
 		<html
 			lang={i18n.locale}
 			dir={getTextDirection(i18n.locale)}
 			translate="no"
+			suppressHydrationWarning
 			{...stylex.props(styles.page)}
 		>
 			<head>
@@ -92,6 +103,13 @@ const RootDocument: ParentComponent = ({ children }) => {
 					content={site.themeColor.light}
 				/>
 				<meta name="theme-color" content={site.themeColor.dark} />
+				{/*
+				 * After the `theme-color` tags. Before the first paint, it shows the
+				 * theme that the user saved (`ThemeSwitcher`), and it keeps the
+				 * `theme-color` tags equal to the theme. `ScriptOnce` renders it only
+				 * on the server, so React does not hydrate it.
+				 */}
+				<ScriptOnce>{themeScript}</ScriptOnce>
 			</head>
 			<body>
 				<SkipLink />
