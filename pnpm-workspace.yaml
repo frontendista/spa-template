@@ -60,6 +60,8 @@ blockExoticSubdeps: true
 # Run install scripts only for packages that are explicitly approved here.
 allowBuilds:
   lightningcss: true
+  # Installs the Git hooks (`lefthook install`).
+  lefthook: true
 # Fail the install when a dependency has a build script that is not reviewed.
 strictDepBuilds: true
 dangerouslyAllowAllBuilds: false
